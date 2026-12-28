@@ -3,6 +3,8 @@ export const projectsData = [
     slug: "smart-coding-assistant",
     title: "Smart Coding Assistant",
     category: "ai",
+    accent: "cyan",
+    highlight: "RAG · Google Gemini",
     shortDescription:
       "An AI-powered coding assistant that helps students prepare for coding interviews using Retrieval-Augmented Generation (RAG), Google Gemini, and LangChain.",
     tags: ["Python", "Streamlit", "RAG", "LangChain", "Google Gemini"],
@@ -96,6 +98,8 @@ export const projectsData = [
     slug: "ai-resume-analyzer",
     title: "AI Resume Analyzer",
     category: "ai",
+    accent: "violet",
+    highlight: "NLP · TF-IDF Scoring",
     shortDescription:
       "An AI-powered Resume Analyzer using NLP to automate resume screening. Features skill gap detection, TF-IDF similarity scoring, and automated PDF report generation.",
     tags: ["Python", "Streamlit", "NLP", "Scikit-Learn"],
@@ -189,6 +193,8 @@ export const projectsData = [
     slug: "forest-fire-prediction",
     title: "Forest Fire Prediction",
     category: "ml",
+    accent: "emerald",
+    highlight: "90% Accuracy · ML",
     shortDescription:
       "Machine learning pipeline using Random Forest to predict forest fires with 90% accuracy based on meteorological data.",
     tags: ["Python", "Scikit-learn", "Pandas"],
@@ -275,6 +281,8 @@ export const projectsData = [
     slug: "ai-video-analytics",
     title: "AI Video Analytics",
     category: "ai",
+    accent: "blue",
+    highlight: "YOLOv8 · OpenVINO Edge",
     shortDescription:
       "Real-time Customer Experience Analytics System for retail. Leverages computer vision to track visitor footfall and emotion.",
     tags: ["OpenCV", "YOLOv8", "Flask", "OpenVINO"],
@@ -360,6 +368,8 @@ export const projectsData = [
     slug: "library-management-system",
     title: "Library Management System",
     category: "web",
+    accent: "amber",
+    highlight: "Flask · MySQL",
     shortDescription:
       "KitabGhar is a full-featured, web-based library management system built with Python (Flask) and MySQL.",
     tags: ["Python", "Flask", "MySQL"],

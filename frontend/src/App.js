@@ -151,7 +151,7 @@ const Home = () => {
       issuer: "Intel",
       date: "April 2025",
       points: ["Built AI-powered sentiment analysis system using OpenVINO.", "Optimized deep learning models for Intel hardware acceleration.", "Analyzed customer behavior data to improve decision-making efficiency."],
-      link: "#"
+      link: null
     },
     {
       title: "Artificial Intelligence Fundamentals",
@@ -182,12 +182,10 @@ const Home = () => {
             Subhankar <span className="text-cyan-400">Chand</span>
           </div>
           <div className="hidden md:flex items-center gap-6 lg:gap-7">
-            <a href="#hero" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
             <Link to="/about" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About</Link>
             <a href="#skills" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
             <a href="#projects" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
             <Link to="/works" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Live Works</Link>
-            <a href="#certifications" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Certifications</a>
             <Link to="/start-project" className="text-sm font-semibold text-emerald-300 border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 py-2 px-4 rounded-full transition-all">
               Hire Me
             </Link>
@@ -220,11 +218,14 @@ const Home = () => {
       {/* Main Content Area - Wrapped in flex-grow */}
       <main className="flex-grow w-full">
         {/* Hero Section */}
-        <section id="hero" className="pt-24 lg:pt-28 pb-16 px-6 max-w-6xl mx-auto min-h-screen flex flex-col justify-center">
-          <div className="flex flex-col-reverse lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-12">
+        <section id="hero" className="relative pt-24 lg:pt-28 pb-16 px-6 max-w-6xl mx-auto min-h-screen flex flex-col justify-center">
+          {/* Subtle ambient radial glow */}
+          <div className="pointer-events-none absolute -top-10 -left-20 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full" />
+          <div className="pointer-events-none absolute bottom-10 right-0 w-80 h-80 bg-violet-500/10 blur-[130px] rounded-full" />
+          <div className="relative flex flex-col-reverse lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-12">
             <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 text-center lg:text-left">
-              <p className="inline-block px-3 py-1 mb-4 text-xs font-mono font-medium tracking-wider text-cyan-400 uppercase bg-cyan-500/10 rounded-full border border-cyan-500/20">
-                AI Engineer | ML Enthusiast
+              <p className="inline-block px-3.5 py-1 mb-4 text-xs font-mono font-medium tracking-wider text-cyan-300 uppercase bg-gradient-to-r from-cyan-500/15 to-violet-500/15 rounded-full border border-cyan-500/30">
+                AI Engineer · LLMs &amp; RAG Systems
               </p>
               <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
                 Subhankar Chand.
@@ -249,18 +250,18 @@ const Home = () => {
               </p>
 
 
-              <div className="flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start mb-12">
-                <a href="/resume.pdf" download="Subhankar_Chand_Resume.pdf" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-bold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all">
-                  <Download size={18} />
+              <div className="flex flex-wrap gap-3 justify-center lg:justify-start mb-12">
+                <a href="/resume.pdf" download="Subhankar_Chand_Resume.pdf" className="flex items-center justify-center gap-2 px-5 py-3 text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-bold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+                  <Download size={16} />
                   Download Resume
                 </a>
-                <a href="#projects" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 rounded-full font-bold hover:bg-cyan-500/20 hover:border-cyan-400 hover:text-white hover:-translate-y-0.5 transition-all">
+                <a href="#projects" className="flex items-center justify-center gap-2 px-5 py-3 text-sm bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 rounded-full font-bold hover:bg-cyan-500/20 hover:border-cyan-400 hover:text-white hover:-translate-y-0.5 transition-all whitespace-nowrap">
                   Explore My Projects
-                  <ArrowDown size={18} />
+                  <ArrowDown size={16} />
                 </a>
-                <a href="#contact" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-slate-600 text-white rounded-full font-bold hover:border-cyan-400 hover:text-cyan-400 hover:-translate-y-0.5 transition-all">
+                <a href="#contact" className="flex items-center justify-center gap-2 px-5 py-3 text-sm bg-transparent border border-slate-600 text-white rounded-full font-bold hover:border-cyan-400 hover:text-cyan-400 hover:-translate-y-0.5 transition-all whitespace-nowrap">
                   Let's Connect
-                  <ArrowRight size={18} />
+                  <ArrowRight size={16} />
                 </a>
               </div>
 
@@ -395,26 +396,32 @@ const Home = () => {
               <div className="h-px bg-slate-800 flex-grow"></div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {certifications.map((cert, index) => (
-                <a key={index} href={cert.link ? cert.link : "#"} target={cert.link ? "_blank" : "_self"} rel="noopener noreferrer" className={`block bg-slate-800 p-8 rounded-2xl border border-slate-700 transition-all group h-full flex flex-col ${cert.link ? 'hover:border-cyan-500/40 hover:-translate-y-2 hover:shadow-xl hover:shadow-cyan-900/10 cursor-pointer' : 'cursor-default'}`}>
-                  <div className="flex justify-between items-start mb-6">
-                    <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors"><Award size={28} /></div>
-                    {cert.link && <ExternalLink size={20} className="text-slate-600 group-hover:text-cyan-400 transition-colors" />}
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">{cert.title}</h3>
-                  <div className="flex items-center justify-between mb-6">
-                      <p className="text-sm text-cyan-500 font-bold">{cert.issuer}</p>
-                      <span className="text-xs font-mono text-slate-500 border border-slate-700 px-2 py-1 rounded-md">{cert.date}</span>
-                  </div>
-                  <ul className="space-y-3 flex-grow border-t border-slate-700/50 pt-4">
-                    {cert.points.map((point, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-slate-400 leading-relaxed">
-                        <span className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-cyan-500/50 group-hover:bg-cyan-400"></span>{point}
-                      </li>
-                    ))}
-                  </ul>
-                </a>
-              ))}
+              {certifications.map((cert, index) => {
+                const CardTag = cert.link ? 'a' : 'div';
+                const linkProps = cert.link
+                  ? { href: cert.link, target: "_blank", rel: "noopener noreferrer" }
+                  : {};
+                return (
+                  <CardTag key={index} {...linkProps} className={`block bg-slate-800/90 p-8 rounded-2xl border border-slate-700 transition-all group h-full flex flex-col ${cert.link ? 'hover:border-cyan-500/40 hover:-translate-y-2 hover:shadow-xl hover:shadow-cyan-900/10 cursor-pointer' : 'cursor-default'}`}>
+                    <div className="flex justify-between items-start mb-6">
+                      <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors"><Award size={28} /></div>
+                      {cert.link && <ExternalLink size={20} className="text-slate-600 group-hover:text-cyan-400 transition-colors" />}
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">{cert.title}</h3>
+                    <div className="flex items-center justify-between mb-6">
+                        <p className="text-sm text-cyan-500 font-bold">{cert.issuer}</p>
+                        <span className="text-xs font-mono text-slate-500 border border-slate-700 px-2 py-1 rounded-md">{cert.date}</span>
+                    </div>
+                    <ul className="space-y-3 flex-grow border-t border-slate-700/50 pt-4">
+                      {cert.points.map((point, i) => (
+                        <li key={i} className="flex items-start gap-3 text-sm text-slate-400 leading-relaxed">
+                          <span className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-cyan-500/50 group-hover:bg-cyan-400"></span>{point}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardTag>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -428,10 +435,47 @@ const Home = () => {
               <div className="h-px bg-slate-800 flex-grow"></div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {projects.slice(0, 2).map((project) => (
+                  <ProjectCard key={project.slug} project={project} />
+                ))}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {projects.slice(2).map((project) => (
+                  <ProjectCard key={project.slug} project={project} />
+                ))}
+              </div>
+            </div>
+
+            {/* Shipped Live Products & Freelance Discovery Banner */}
+            <div className="mt-12 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 border border-cyan-500/25 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300 mb-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  Shipped to Production &amp; Available for Freelance
+                </span>
+                <h3 className="text-xl font-bold text-white mb-1">
+                  FocusLock (PhonePe App Store) &amp; Holy Mission NGO Website
+                </h3>
+                <p className="text-sm text-slate-400">
+                  Explore my live published products or request a custom AI, web, or Android build.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link
+                  to="/works"
+                  className="px-5 py-2.5 rounded-full text-sm font-semibold border border-cyan-400/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 transition-colors"
+                >
+                  View Live Works
+                </Link>
+                <Link
+                  to="/start-project"
+                  className="px-5 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:opacity-95 transition-opacity"
+                >
+                  Start a Project
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -446,11 +490,11 @@ const Home = () => {
           <form ref={form} onSubmit={sendEmail} className="text-left bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-slate-700 mb-12 shadow-xl">
             <div className="mb-6">
               <label className="block text-sm font-bold text-slate-300 mb-2">Your Name</label>
-              <input type="text" name="user_name" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Subhankar Chand" />
+              <input type="text" name="user_name" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your full name" />
             </div>
             <div className="mb-6">
               <label className="block text-sm font-bold text-slate-300 mb-2">Email Address</label>
-              <input type="email" name="user_email" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="subhankar_example@gmail.com" />
+              <input type="email" name="user_email" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="you@company.com" />
             </div>
             <div className="mb-6">
               <label className="block text-sm font-bold text-slate-300 mb-2">Project / Inquiry Type</label>
