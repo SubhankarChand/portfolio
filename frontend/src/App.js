@@ -1,19 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
 import { motion } from "framer-motion";
-import FloatingSkills from './FloatingSkills';
 import Footer from './Footer';
+import ProjectCard from './components/projects/ProjectCard';
+import SkillsSection from './components/skills/SkillsSection';
+import ProjectDetail from './pages/ProjectDetail';
+import About from './pages/About';
+import { projectsData } from './data/projectsData';
 import { 
-  Github, ExternalLink, Database, Send, BarChart3, 
-  Brain, Linkedin, Mail, Award, Terminal, Users, Search, 
-  Download, ArrowRight, Menu, X, Briefcase, GraduationCap, Calendar 
+  Github, ExternalLink, Send, Linkedin, Mail, Award, 
+  Download, ArrowRight, ArrowDown, Menu, X, Briefcase, GraduationCap, Calendar 
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
-const Portfolio = () => {
+const Home = () => {
   const [typedText, setTypedText] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
   const form = useRef();
   
   const fullText = "I build and deploy production-grade AI systems.";
@@ -39,21 +41,6 @@ const Portfolio = () => {
           alert("Failed to send. Please try again.");
           console.log(error.text);
       });
-  };
-
-  const openModal = (e, project) => {
-    e.preventDefault();
-    if(project.embedUrl) {
-      setSelectedProject(project);
-      setIsModalOpen(true);
-    } else {
-      alert("Case study presentation coming soon! I am currently designing it.");
-    }
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedProject(null);
   };
 
   const formatDuration = (startStr, endStr) => {
@@ -151,9 +138,9 @@ const Portfolio = () => {
   ];
 
   const stats = [
-    { num: "10+", label: "Projects Completed" },
-    { num: "3+", label: "Years of Coding" },
-    { num: "25+", label: "Tech Skills" },
+    { num: "9+ Mos", label: "Experience · Apr 2026 – Present" },
+    { num: "5", label: "Featured Projects" },
+    { num: "LLMs · RAG · Data", label: "Core Domains" },
   ];
 
   const certifications = [
@@ -180,71 +167,11 @@ const Portfolio = () => {
     }
   ];
 
-  const projects = [
-    {
-      title: "Smart Coding Assistant",
-      category: "ai",
-      description: "An AI-powered coding assistant that helps students prepare for coding interviews using Retrieval-Augmented Generation (RAG), Google Gemini, and LangChain.",
-      tags: ["Python", "Streamlit", "RAG", "LangChain", "Google Gemini"],
-      embedUrl: "#", 
-      links: { tryIt: "https://smart-coding-assistant-cucqzselq3p8jngpgun6a3.streamlit.app/", code: "https://github.com/SubhankarChand/Smart-Coding-Assistant" }
-    },
-    {
-      title: "AI Resume Analyzer",
-      category: "ai",
-      description: "An AI-powered Resume Analyzer using NLP to automate resume screening. Features skill gap detection, TF-IDF similarity scoring, and automated PDF report generation.",
-      tags: ["Python", "Streamlit", "NLP", "Scikit-Learn"],
-      embedUrl: "#", 
-      links: { tryIt: "https://resume-analyzer-fqrcvl4aztjwtp8acbz8rf.streamlit.app/", code: "https://github.com/SubhankarChand/Resume-Analyzer" }
-    },
-    {
-      title: "Forest Fire Prediction",
-      category: "ml",
-      description: "Machine learning pipeline using Random Forest to predict forest fires with 90% accuracy based on meteorological data.",
-      tags: ["Python", "Scikit-learn", "Pandas"],
-      embedUrl: "https://gamma.app/embed/8686ojoyd8pvnm3", 
-      links: { tryIt: "#", code: "https://github.com/SubhankarChand" } 
-    },
-    {
-      title: "AI Video Analytics",
-      category: "ai",
-      description: "Real-time Customer Experience Analytics System for retail. Leverages computer vision to track visitor footfall and emotion.",
-      tags: ["OpenCV", "YOLOv8", "Flask"],
-      embedUrl: "https://gamma.app/embed/r4myqcr1kjw7xcl", 
-      links: { tryIt: "#", code: "https://github.com/SubhankarChand/AI-Powered-Video-Analytics-with-OpenVINO" }
-    },
-    {
-      title: "Library Management System",
-      category: "web",
-      description: "KitabGhar is a full-featured, web-based library management system built with Python (Flask) and MySQL.",
-      tags: ["Python", "Flask", "MySQL"],
-      embedUrl: "https://gamma.app/embed/ljzh92euombkrni", 
-      links: { tryIt: "#", code: "https://github.com/SubhankarChand/Library-Management-System" }
-    }
-  ];
+  const projects = projectsData;
 
   return (
     // Added flex flex-col and min-h-screen here to ensure the footer stays at the very bottom
     <div className="min-h-screen flex flex-col bg-[#0f172a] text-slate-300 font-sans selection:bg-cyan-500 selection:text-white overflow-x-hidden relative">
-      
-      {isModalOpen && selectedProject && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-5xl bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col h-[85vh] animate-in fade-in zoom-in duration-300">
-            <div className="flex justify-between items-center p-4 border-b border-slate-800 bg-slate-900/50">
-              <div className="flex items-center gap-3">
-                <Brain className="text-cyan-400" size={24} />
-                <h3 className="text-xl font-bold text-white tracking-wide">{selectedProject.title} <span className="text-slate-500 font-normal">| Case Study</span></h3>
-              </div>
-              <button onClick={closeModal} className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-all">
-                <X size={24} />
-              </button>
-            </div>
-            <div className="flex-grow w-full h-full bg-[#0f172a]">
-              <iframe src={selectedProject.embedUrl} className="w-full h-full border-none" allow="fullscreen" title={`${selectedProject.title} Presentation`}></iframe>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 bg-[#0b1329]/80 backdrop-blur-md border-b border-slate-800/50 transition-all duration-300">
@@ -254,6 +181,7 @@ const Portfolio = () => {
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#hero" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
+            <Link to="/about" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About</Link>
             <a href="#skills" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
             <a href="#projects" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
             <a href="#certifications" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Certifications</a>
@@ -269,6 +197,7 @@ const Portfolio = () => {
         {isMenuOpen && (
              <div className="md:hidden bg-[#0f172a] border-b border-slate-800 p-4 flex flex-col gap-4 text-center">
                 <a href="#hero" onClick={() => setIsMenuOpen(false)}>Home</a>
+                <Link to="/about" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <a href="#skills" onClick={() => setIsMenuOpen(false)}>Skills</a>
                 <a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a>
                 <a href="#certifications" onClick={() => setIsMenuOpen(false)}>Certifications</a>
@@ -312,42 +241,44 @@ const Portfolio = () => {
               </p>
 
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
-                <a href="/resume.pdf" download="Subhankar_Chand_Resume.pdf" className="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-bold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-1 transition-all">
-                  <Download size={20} />
+              <div className="flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start mb-12">
+                <a href="/resume.pdf" download="Subhankar_Chand_Resume.pdf" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-bold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all">
+                  <Download size={18} />
                   Download Resume
                 </a>
-                <a href="#contact" className="flex items-center justify-center gap-2 px-8 py-4 bg-transparent border border-slate-600 text-white rounded-full font-bold hover:border-cyan-400 hover:text-cyan-400 hover:-translate-y-1 transition-all">
+                <a href="#projects" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 rounded-full font-bold hover:bg-cyan-500/20 hover:border-cyan-400 hover:text-white hover:-translate-y-0.5 transition-all">
+                  Explore My Projects
+                  <ArrowDown size={18} />
+                </a>
+                <a href="#contact" className="flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-slate-600 text-white rounded-full font-bold hover:border-cyan-400 hover:text-cyan-400 hover:-translate-y-0.5 transition-all">
                   Let's Connect
-                  <ArrowRight size={20} />
+                  <ArrowRight size={18} />
                 </a>
               </div>
 
-              <div className="flex flex-wrap justify-center lg:justify-start gap-12 border-t border-slate-800/50 pt-8">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-8 sm:gap-10 border-t border-slate-800/50 pt-8">
                 {stats.map((stat, index) => (
                   <div key={index} className="flex flex-col items-center lg:items-start">
-                    <h3 className="text-3xl font-bold text-white mb-1">{stat.num}</h3>
-                    <p className="text-sm text-slate-500 uppercase tracking-wide font-mono">{stat.label}</p>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.num}</h3>
+                    <p className="text-xs sm:text-sm text-slate-400 uppercase tracking-wide font-mono">{stat.label}</p>
                   </div>
                 ))}
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 relative">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-500 blur-[120px] opacity-20 rounded-full"></div>
-              <div className="relative w-72 h-72 md:w-96 md:h-96 mx-auto bg-slate-900 rounded-full border-[6px] border-slate-800 overflow-hidden shadow-2xl group">
-                <img src="/profile.png" onError={(e) => e.target.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Subhankar'} alt="Subhankar Chand" className="w-full h-full object-cover object-top transition-all duration-500"/>
+            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 flex flex-col items-center">
+              <div className="relative">
+                <div className="absolute inset-0 bg-cyan-500/15 blur-2xl rounded-full pointer-events-none"></div>
+                <div className="relative w-72 h-72 md:w-80 md:h-80 aspect-square bg-slate-900 rounded-full border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(34,211,238,0.18)] overflow-hidden">
+                  <img src="/profile.png" onError={(e) => e.target.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Subhankar'} alt="Subhankar Chand" className="w-full h-full object-cover object-top" />
+                </div>
               </div>
-  
-            {/* Add this floating badge below the image */}
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-cyan-500/30 px-4 py-1.5 rounded-full flex items-center gap-2.5 shadow-xl backdrop-blur-md">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
-              </span>
-              <span className="text-xs font-mono font-medium text-slate-200 whitespace-nowrap">AI Engineer @ Shabd</span>
-            </div>
-          </motion.div>
+
+              <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/25 shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-cyan-400"></span>
+                <span className="text-xs font-mono font-medium text-slate-200 tracking-wide">AI Engineer @ Shabd</span>
+              </div>
+            </motion.div>
         </div>
       </section>
 
@@ -446,109 +377,7 @@ const Portfolio = () => {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="py-24 bg-[#0b1329]">
-          <div className="max-w-6xl mx-auto px-6">
-             <div className="flex items-center gap-4 mb-16">
-              <h2 className="text-3xl font-bold text-white">
-                <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-mono pr-2">01.</span> 
-                Technical Arsenal
-              </h2>
-              <div className="h-px bg-slate-800 flex-grow"></div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Card 1: Generative AI & LLMs */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><Brain size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">GenAI & LLMs</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["LangChain", "RAG", "Google Gemini API", "Transformers", "NLP", "OpenVINO"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 2: Machine Learning & CV */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><BarChart3 size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">Machine Learning & CV</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Scikit-Learn", "TensorFlow", "OpenCV", "YOLOv8", "Pandas", "NumPy"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 3: Backend & Deployment */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><Terminal size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">Backend & Deployment</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["FastAPI", "Flask", "Docker", "Streamlit", "REST APIs", "Git"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 4: Programming */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><Terminal size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">Programming</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Python", "SQL", "C++", "JavaScript", "HTML/CSS"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 5: Databases & Data Pipelines */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><Database size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">Data & Pipelines</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["MySQL", "Vector Embeddings", "ETL Pipelines", "Power BI", "Data Cleaning"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 6: Core Computer Science */}
-              <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-900/20 hover:-translate-y-1 transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
-                  <div className="p-2.5 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform"><Search size={22}/></div>
-                  <h4 className="font-bold text-white text-lg">Core Engineering</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                    {["Data Structures", "Algorithms", "DBMS", "OOPs", "System Architecture"].map((skill) => (
-                      <span key={skill} className="px-3 py-1.5 bg-slate-900 text-slate-300 rounded-lg text-xs font-semibold hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-default">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          <FloatingSkills />
-        </section>
+        <SkillsSection />
        
         {/* Certifications Section */}
         <section id="certifications" className="py-24 bg-[#0f172a]">
@@ -592,39 +421,8 @@ const Portfolio = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {projects.map((project, index) => (
-                <div key={index} className="group bg-[#0f172a] rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-2 duration-300 flex flex-col shadow-lg overflow-hidden">
-                  <div className="p-8 pb-0 flex-grow">
-                    <div className="flex justify-between items-start mb-6">
-                      <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 group-hover:scale-110 transition-transform">
-                        {project.category === 'ai' || project.category === 'ml' ? <Brain size={28} /> : <Database size={28} />}
-                      </div>
-                      <a href={project.links.code} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-white transition-colors" title="View Source Code">
-                        <Github size={24} />
-                      </a>
-                    </div>
-                    <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">{project.title}</h3>
-                    <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-8">
-                      {project.tags.map(tag => (
-                        <span key={tag} className="text-xs font-mono text-cyan-300 bg-cyan-900/20 border border-cyan-900/50 px-3 py-1.5 rounded-full">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="mt-auto flex border-t border-slate-800">
-                    <a href={project.links.tryIt} className="flex-1 text-center py-4 text-sm font-bold text-white bg-slate-800/30 hover:bg-cyan-600 transition-colors flex items-center justify-center gap-2">
-                      Try It Live <ExternalLink size={16} />
-                    </a>
-                    <div className="w-px bg-slate-800"></div>
-                    <button onClick={(e) => openModal(e, project)} className="flex-1 text-center py-4 text-sm font-bold text-cyan-400 hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
-                      Learn More <ArrowRight size={16} />
-                    </button>
-                  </div>
-                </div>
+              {projects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
               ))}
             </div>
           </div>
@@ -667,5 +465,14 @@ const Portfolio = () => {
     </div>
   );
 };
+
+const Portfolio = () => (
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/about" element={<About />} />
+    <Route path="/projects/:slug" element={<ProjectDetail />} />
+    <Route path="*" element={<Home />} />
+  </Routes>
+);
 
 export default Portfolio;

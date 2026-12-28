@@ -1,14 +1,13 @@
 export const skillsData = [
   "Python",
   "FastAPI",
-  "Docker",
-  "LangChain",
   "TensorFlow",
+  "Scikit-learn",
   "OpenCV",
-  "SQL",
-  "Streamlit",
   "Pandas",
+  "MySQL",
+  "Docker",
   "Git",
-  "C++",
-  "Power BI"
+  "VS Code",
+  "Streamlit",
 ];
