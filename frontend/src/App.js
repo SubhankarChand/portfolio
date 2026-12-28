@@ -6,6 +6,8 @@ import ProjectCard from './components/projects/ProjectCard';
 import SkillsSection from './components/skills/SkillsSection';
 import ProjectDetail from './pages/ProjectDetail';
 import About from './pages/About';
+import LiveWorks from './pages/LiveWorks';
+import StartProject from './pages/StartProject';
 import { projectsData } from './data/projectsData';
 import { 
   Github, ExternalLink, Send, Linkedin, Mail, Award, 
@@ -179,14 +181,17 @@ const Home = () => {
           <div className="text-xl font-bold text-white tracking-wide">
             Subhankar <span className="text-cyan-400">Chand</span>
           </div>
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6 lg:gap-7">
             <a href="#hero" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
             <Link to="/about" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About</Link>
             <a href="#skills" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
             <a href="#projects" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
+            <Link to="/works" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Live Works</Link>
             <a href="#certifications" className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Certifications</a>
-            {/* CHANGED: button to an anchor tag for smooth scrolling */}
-            <a href="#contact" className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-medium py-2 px-6 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] transition-all duration-300 inline-block text-center cursor-pointer">
+            <Link to="/start-project" className="text-sm font-semibold text-emerald-300 border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 py-2 px-4 rounded-full transition-all">
+              Hire Me
+            </Link>
+            <a href="#contact" className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-sm font-medium py-2 px-5 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] transition-all duration-300 inline-block text-center cursor-pointer">
               Contact Me
             </a>
           </div>
@@ -200,8 +205,11 @@ const Home = () => {
                 <Link to="/about" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <a href="#skills" onClick={() => setIsMenuOpen(false)}>Skills</a>
                 <a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a>
+                <Link to="/works" onClick={() => setIsMenuOpen(false)}>Live Works</Link>
                 <a href="#certifications" onClick={() => setIsMenuOpen(false)}>Certifications</a>
-                {/* CHANGED: Added setIsMenuOpen(false) to close menu on mobile when clicked */}
+                <Link to="/start-project" onClick={() => setIsMenuOpen(false)} className="text-emerald-300 border border-emerald-500/40 bg-emerald-500/10 font-semibold py-2 px-6 rounded-full">
+                    Hire Me (Freelance)
+                </Link>
                 <a href="#contact" onClick={() => setIsMenuOpen(false)} className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-medium py-2 px-6 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] transition-all duration-300 inline-block text-center cursor-pointer">
                     Contact Me
                 </a>
@@ -212,8 +220,8 @@ const Home = () => {
       {/* Main Content Area - Wrapped in flex-grow */}
       <main className="flex-grow w-full">
         {/* Hero Section */}
-        <section id="hero" className="pt-32 pb-20 px-6 max-w-6xl mx-auto min-h-screen flex flex-col justify-center">
-          <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+        <section id="hero" className="pt-24 lg:pt-28 pb-16 px-6 max-w-6xl mx-auto min-h-screen flex flex-col justify-center">
+          <div className="flex flex-col-reverse lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-12">
             <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 text-center lg:text-left">
               <p className="inline-block px-3 py-1 mb-4 text-xs font-mono font-medium tracking-wider text-cyan-400 uppercase bg-cyan-500/10 rounded-full border border-cyan-500/20">
                 AI Engineer | ML Enthusiast
@@ -266,15 +274,15 @@ const Home = () => {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 flex flex-col items-center">
+            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="flex-1 flex flex-col items-center lg:-mt-4">
               <div className="relative">
                 <div className="absolute inset-0 bg-cyan-500/15 blur-2xl rounded-full pointer-events-none"></div>
-                <div className="relative w-72 h-72 md:w-80 md:h-80 aspect-square bg-slate-900 rounded-full border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(34,211,238,0.18)] overflow-hidden">
+                <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 aspect-square bg-slate-900 rounded-full border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(34,211,238,0.18)] overflow-hidden">
                   <img src="/profile.png" onError={(e) => e.target.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Subhankar'} alt="Subhankar Chand" className="w-full h-full object-cover object-top" />
                 </div>
               </div>
 
-              <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/25 shadow-sm">
+              <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/25 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-cyan-400"></span>
                 <span className="text-xs font-mono font-medium text-slate-200 tracking-wide">AI Engineer @ Shabd</span>
               </div>
@@ -433,7 +441,7 @@ const Home = () => {
           <p className="text-cyan-400 font-mono mb-4">04. What's Next?</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
           <p className="text-slate-400 text-lg mb-10 leading-relaxed">
-              Interested in discussing scalable AI architectures, generative systems, or potential collaborations? My inbox is always open!
+              Interested in hiring me for an AI/RAG system, a production website, a mobile app, or a full-time collaboration? Let's talk!
           </p>
           <form ref={form} onSubmit={sendEmail} className="text-left bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-slate-700 mb-12 shadow-xl">
             <div className="mb-6">
@@ -444,9 +452,23 @@ const Home = () => {
               <label className="block text-sm font-bold text-slate-300 mb-2">Email Address</label>
               <input type="email" name="user_email" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="subhankar_example@gmail.com" />
             </div>
+            <div className="mb-6">
+              <label className="block text-sm font-bold text-slate-300 mb-2">Project / Inquiry Type</label>
+              <select
+                name="project_type"
+                defaultValue="AI / RAG System"
+                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+              >
+                <option value="AI / RAG System">AI / RAG System</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Mobile App (Android)">Mobile App (Android)</option>
+                <option value="Automation / API Integration">Automation / API Integration</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
             <div className="mb-8">
               <label className="block text-sm font-bold text-slate-300 mb-2">Message</label>
-              <textarea name="message" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white h-32 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none" placeholder="Hello, I'd like to discuss..." />
+              <textarea name="message" required className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white h-32 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none" placeholder="Tell me about your project, timeline, or goals..." />
             </div>
             <button type="submit" className="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 text-lg">
               <Send size={20} /> Send Message
@@ -470,6 +492,8 @@ const Portfolio = () => (
   <Routes>
     <Route path="/" element={<Home />} />
     <Route path="/about" element={<About />} />
+    <Route path="/works" element={<LiveWorks />} />
+    <Route path="/start-project" element={<StartProject />} />
     <Route path="/projects/:slug" element={<ProjectDetail />} />
     <Route path="*" element={<Home />} />
   </Routes>
